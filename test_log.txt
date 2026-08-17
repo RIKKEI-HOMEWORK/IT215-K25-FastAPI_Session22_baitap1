@@ -1,0 +1,89 @@
+DEVCONNECT AUTHENTICATION SYSTEM
+================================
+
+1. REGISTER
+
+POST /api/register
+
+Request:
+{
+    "username": "hoangthanh",
+    "password": "123456"
+}
+
+Response:
+{
+    "message": "Register successful",
+    "username": "hoangthanh"
+}
+
+Status: 200 OK
+
+
+2. LOGIN
+
+POST /api/login
+
+Request:
+{
+    "username": "hoangthanh",
+    "password": "123456"
+}
+
+Response:
+{
+    "access_token": "JWT_TOKEN_HERE",
+    "token_type": "bearer",
+    "expires_in": 1800
+}
+
+Status: 200 OK
+
+
+3. PROFILE
+
+GET /api/profile
+
+Authorization:
+Bearer JWT_TOKEN_HERE
+
+Response:
+{
+    "message": "Welcome, hoangthanh!",
+    "username": "hoangthanh"
+}
+
+Status: 200 OK
+
+
+4. INVALID PASSWORD
+
+POST /api/login
+
+Request:
+{
+    "username": "hoangthanh",
+    "password": "wrongpassword"
+}
+
+Response:
+{
+    "detail": "Invalid username or password"
+}
+
+Status: 401 Unauthorized
+
+
+5. INVALID JWT
+
+GET /api/profile
+
+Authorization:
+Bearer invalid_token
+
+Response:
+{
+    "detail": "Invalid token"
+}
+
+Status: 401 Unauthorized
